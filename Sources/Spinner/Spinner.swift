@@ -2,7 +2,11 @@ import Foundation
 import Dispatch
 import Nanoseconds
 import Rainbow
-import Signals
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
 
 struct StdOutSpinnerStream: SpinnerStream {
     func write(string: String, terminator: String) {
@@ -23,10 +27,15 @@ struct StdOutSpinnerStream: SpinnerStream {
 
 struct DefaultSpinnerSignal: SpinnerSignal {
     func trap() {
-        Signals.trap(signal: .int) { _ in
+        let handler: @convention(c) (Int32) -> Void = { _ in
             print("\u{001B}[?25h", terminator: "")
             exit(0)
         }
+#if canImport(Darwin)
+        _ = Darwin.signal(SIGINT, handler)
+#elseif canImport(Glibc)
+        _ = Glibc.signal(SIGINT, handler)
+#endif
     }
 }
 

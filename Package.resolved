@@ -1,15 +1,6 @@
 {
-  "originHash" : "891c872288cef81974a29476d2fea27ba44c50428948d3739bbaae719acee9af",
+  "originHash" : "d80406507eab1d076e39bbf1d95cf5fbaf275b1f0e81f3949d8eb5b5891a54fd",
   "pins" : [
-    {
-      "identity" : "bluesignals",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/IBM-Swift/BlueSignals.git",
-      "state" : {
-        "revision" : "a5ce52795af4d91b3ff5dfb484ee3e45d9ed3d44",
-        "version" : "2.1.1"
-      }
-    },
     {
       "identity" : "nanoseconds",
       "kind" : "remoteSourceControl",
