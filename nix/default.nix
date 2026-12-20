@@ -2,8 +2,8 @@
 {
   workspaceStateFile = ./workspace-state.json;
   hashes = {
-    "BlueSignals" = "sha256-VWpu/TKT3duZchitm51X8NlVOtCEqtCk1mah9HMmY/E=";
+    "BlueSignals" = "sha256-hGzeHj0ydG9FFDaYBDDQtL1rw9+pTXuKInsaE5YETAw=";
     "Nanoseconds" = "sha256-sBFCWuMadWkNLZJ9Wy19PbxPvyXQzeKS6DC9l03S9Bc=";
-    "Rainbow" = "sha256-g0kwXVfVaKaux8VwKhPQgoFMDJefjGrapvvq3cnjjo0=";
+    "Rainbow" = "sha256-LV0vKXG+jIRZafZjYY3rgNwA9CMHCFqdSfdPJNEiIaI=";
   };
 }

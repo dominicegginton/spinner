@@ -30,7 +30,7 @@ struct DefaultSpinnerSignal: SpinnerSignal {
     }
 }
 
-public final class Spinner {
+public final class Spinner: @unchecked Sendable {
     var animation: SpinnerAnimation {
         didSet {
             self.frameIndex = 0

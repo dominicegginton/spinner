@@ -5,7 +5,11 @@
     let
       inherit (nixpkgs) lib;
 
-      systems = lib.intersectLists lib.systems.flakeExposed lib.platforms.linux;
+      systems = [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ];
 
       forAllSystems = lib.genAttrs systems;
 
@@ -23,6 +27,16 @@
 
       packages = forAllSystems (system: {
         default = nixpkgsFor.${system}.spinner;
+      });
+
+      devShells = forAllSystems (system: {
+        default = nixpkgsFor.${system}.mkShell {
+          packages = [
+            nixpkgsFor.${system}.swift
+            nixpkgsFor.${system}.swiftpm
+            nixpkgsFor.${system}.swiftpm2nix
+          ];
+        };
       });
     };
 }
